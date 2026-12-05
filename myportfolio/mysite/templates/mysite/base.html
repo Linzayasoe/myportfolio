@@ -1,0 +1,341 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Lin Zaya Soe | Portfolio{% endblock %}</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --font-sans: 'Poppins', system-ui, sans-serif;
+
+      --color-brand: #0b63c5;
+      --color-sky: #3b93f5;
+      --color-soft: #7fbcff;
+      --color-pale: #dbeafe;
+      --color-navy: #335a8a;
+      --color-light: #0B66C3;
+      --color-secondary: #FC814A;
+      --color-greeny: #09FF00;
+      --color-accent: #f47c3c;
+      --color-rust: #a2432b;
+
+      --animate-ring-pulse: ring-pulse 2s ease-out infinite;
+      --animate-fade-up: fade-up .7s ease-out both;
+      --animate-pop-in: pop-in .8s ease-out both;
+      --animate-float: float 6s ease-in-out infinite;
+      --animate-drift: drift 8s ease-in-out infinite;
+      --animate-wave: wave 2s ease-in-out infinite;
+
+      --animate-float: float 4s ease-in-out infinite;
+      --animate-float-slow: float 6s ease-in-out infinite;
+      --animate-morph: morph 8s ease-in-out infinite;
+      --animate-fade-up: fadeUp 0.9s ease-out both;
+
+      --animate-float: float 4s ease-in-out infinite;
+      --animate-float-slow: float 6s ease-in-out infinite;
+      --animate-morph: morph 8s ease-in-out infinite;
+      --animate-fade-up: fadeUp 0.9s ease-out both;
+
+      @keyframes ring-pulse {
+        0%   { box-shadow: 0 0 0 0 rgba(11, 99, 197, 0.5); }
+        70%  { box-shadow: 0 0 0 12px rgba(11, 99, 197, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(11, 99, 197, 0); }
+      }
+      @keyframes fade-up {
+        from { opacity: 0; transform: translateY(24px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes pop-in {
+        from { opacity: 0; transform: scale(.85); }
+        to   { opacity: 1; transform: scale(1); }
+      }
+      @keyframes float {
+        0%, 100% { transform: translateY(0) rotate(0deg); }
+        50%      { transform: translateY(-18px) rotate(3deg); }
+      }
+      @keyframes drift {
+        0%, 100% { transform: translate(0, 0); }
+        50%      { transform: translate(-10px, 10px); }
+      }
+      @keyframes wave {
+        0%, 100% { transform: translateY(0); }
+        50%      { transform: translateY(-12px); }
+      }
+      @keyframes float { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-14px) } }
+      @keyframes morph {
+      0%, 100% { border-radius: 60% 40% 55% 45% / 50% 60% 40% 50% }
+      50% { border-radius: 40% 60% 45% 55% / 60% 40% 60% 40% }
+      }
+      @keyframes fadeUp { 0% { opacity: 0; transform: translateY(30px) } 100% { opacity: 1; transform: translateY(0) } }
+      
+
+    }
+  </style>
+
+  <!-- SCROLL ANIMATION CSS -->
+  <script>document.documentElement.classList.add('js')</script>
+  <style>
+    .js .rv { opacity: 0; transform: translateY(32px);
+              transition: opacity .8s ease-out, transform .8s ease-out;
+              transition-delay: var(--d, 0ms); }
+    .js .rv-left  { transform: translateX(-60px); }
+    .js .rv-right { transform: translateX(60px); }
+    .js .rv-zoom  { transform: scale(.8); }
+    .js .rv.in    { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .js .rv { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* Skill bars: start empty, fill when the card is revealed */
+    .js .bar-fill { width: 0; transition: width 1.2s ease-out .4s; }
+    .js .rv.in .bar-fill { width: var(--w); }
+    @media (prefers-reduced-motion: reduce) {
+      .js .bar-fill { width: var(--w); transition: none; }
+    }
+  </style>
+</head>
+
+<body class="font-sans text-neutral-900">
+
+  <!-- NAVIGATION -->
+  <nav class="sticky top-0 z-50 flex h-[72px] items-center justify-between bg-white px-6 shadow-md md:px-12 lg:h-[100px] lg:px-24">
+    <div class="text-xl font-extrabold italic text-navy sm:text-2xl lg:text-[32px]">MY PORTFOLIO</div>
+
+    <!-- The link for the current page is blue (uses the URL names from urls.py) -->
+    {% with page=request.resolver_match.url_name %}
+
+    <!-- Desktop links (laptops and up) -->
+    <div id="nav-links" class="hidden gap-10 text-lg font-medium lg:flex">
+      <a href="{% url 'index' %}" {% if page == 'index' %}aria-current="page"{% endif %}
+         class="nav-link px-4 py-1 rounded-full transition duration-300 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0
+                {% if page == 'index' %}bg-brand text-white{% else %}text-neutral-700 hover:bg-pale hover:text-brand{% endif %}">
+        Home
+      </a>
+      <a href="{% url 'projects' %}" {% if page == 'projects' or page == 'project_detail' %}aria-current="page"{% endif %}
+         class="nav-link px-4 py-1 rounded-full transition duration-300 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0
+                {% if page == 'projects' or page == 'project_detail' %}bg-brand text-white{% else %}text-neutral-700 hover:bg-pale hover:text-brand{% endif %}">
+        Projects
+      </a>
+      <a href="{% url 'contact' %}" {% if page == 'contact' %}aria-current="page"{% endif %}
+         class="nav-link px-4 py-1 rounded-full transition duration-300 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0
+                {% if page == 'contact' %}bg-brand text-white{% else %}text-neutral-700 hover:bg-pale hover:text-brand{% endif %}">
+        Contact
+      </a>
+    </div>
+
+    <!-- Desktop Connect button -->
+    {% if page == 'inbox' %}
+
+    <form method="post" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button
+       class="group relative hidden overflow-hidden items-center gap-2 bg-red-500 text-white rounded-lg px-5 py-2 font-medium
+              shadow-md transition duration-300 ease-out lg:flex
+              hover:-translate-y-0.5 hover:shadow-lg hover:shadow-red-500/30
+              active:translate-y-0 active:scale-95 motion-reduce:transition-none">
+        <p>Logout</p>
+    </button>
+    </form>
+    {% else %}
+    <a href="{% url 'contact' %}"
+       class="group relative hidden overflow-hidden items-center gap-2 bg-brand text-white rounded-lg px-5 py-2 font-medium
+              shadow-md transition duration-300 ease-out lg:flex
+              hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand/40
+              active:translate-y-0 active:scale-95 motion-reduce:transition-none">
+      <span class="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-white/30
+                   transition-all duration-700 group-hover:left-[150%]"></span>
+      <p class="relative">Connect</p>
+      <img class="relative w-[20px] h-[20px] transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110"
+           src="{% static 'images/connect.png' %}" alt="">
+    </a>
+    {% endif %}
+
+    <!-- Menu button (phones and tablets) -->
+    <button id="menu-btn" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu"
+            class="group grid h-11 w-11 place-items-center rounded-xl text-navy transition duration-300 hover:bg-pale lg:hidden">
+      <svg class="h-7 w-7 group-aria-expanded:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="hidden h-7 w-7 group-aria-expanded:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+
+    <!-- Mobile menu: drops down under the nav bar -->
+    <div id="mobile-menu" hidden class="absolute inset-x-0 top-full border-t border-neutral-100 bg-white px-6 pb-6 pt-3 shadow-lg md:px-12 lg:hidden">
+      <div class="flex flex-col gap-1 text-lg font-medium">
+        <a href="{% url 'index' %}" {% if page == 'index' %}aria-current="page"{% endif %}
+           class="rounded-xl px-4 py-3 transition duration-300 {% if page == 'index' %}bg-brand text-white{% else %}text-neutral-700 hover:bg-pale hover:text-brand{% endif %}">Home</a>
+        <a href="{% url 'projects' %}" {% if page == 'projects' or page == 'project_detail' %}aria-current="page"{% endif %}
+           class="rounded-xl px-4 py-3 transition duration-300 {% if page == 'projects' or page == 'project_detail' %}bg-brand text-white{% else %}text-neutral-700 hover:bg-pale hover:text-brand{% endif %}">Projects</a>
+        <a href="{% url 'contact' %}" {% if page == 'contact' %}aria-current="page"{% endif %}
+           class="rounded-xl px-4 py-3 transition duration-300 {% if page == 'contact' %}bg-brand text-white{% else %}text-neutral-700 hover:bg-pale hover:text-brand{% endif %}">Contact</a>
+      </div>
+      <a href="{% url 'contact' %}"
+         class="mt-4 flex items-center justify-center gap-2 rounded-lg bg-brand px-5 py-3 font-medium text-white shadow-md transition duration-300 hover:shadow-lg hover:shadow-brand/40 active:scale-95">
+        Connect
+        <img class="h-[20px] w-[20px]" src="{% static 'images/connect.png' %}" alt="">
+      </a>
+    </div>
+    {% endwith %}
+  </nav>
+
+  <!-- overflow-x-clip: stops slide-in animations from making the page scroll sideways on phones -->
+  <main class="overflow-x-clip">
+    {% block content %}{% endblock %}
+  </main>
+
+    <!-- FOOTER -->
+  <footer class="relative overflow-hidden bg-navy text-white px-6 md:px-12 lg:px-24 pt-24 md:pt-36 pb-6">
+
+    <!-- Decorative dots and glow -->
+    <div class="pointer-events-none absolute -right-10 top-48 h-48 w-48 opacity-30
+                bg-[radial-gradient(circle,#fff_3px,transparent_4px)] bg-[length:28px_28px] animate-drift motion-reduce:animate-none"
+         aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-sky/20 blur-3xl" aria-hidden="true"></div>
+
+    <div class="relative mx-auto max-w-6xl">
+
+      <div class="grid grid-cols-1 md:grid-cols-[1.2fr_1fr_1fr] gap-12 items-start">
+
+        <!-- Brand and quote -->
+        <div class="rv text-center md:text-left">
+          <p class="text-2xl font-extrabold tracking-[.35em]">LIN ZAYA SOE</p>
+          <p class="mt-1 text-sm tracking-[.2em] text-soft">Backend Developer</p>
+          <p class="mt-5 rounded-2xl border border-white/20 bg-white/10 p-5 text-sm leading-relaxed tracking-widest backdrop-blur-sm">
+            &ldquo;Thanks for taking the time to look around&rdquo;
+          </p>
+        </div>
+
+        <!-- Portfolio links -->
+        <div class="rv text-center" style="--d:150ms">
+          <div class="inline-block text-left">
+            <h5 class="block border-b-2 border-white pb-1 mb-5 text-lg font-semibold">Portfolio Links</h5>
+            <ul class="space-y-3 text-sm">
+              <li><a href="{% url 'index' %}" class="group inline-flex items-center gap-2 transition duration-300 hover:text-soft hover:translate-x-1">
+                <span class="h-0.5 w-0 bg-soft transition-all duration-300 group-hover:w-3"></span>Home</a></li>
+              <li><a href="{% url 'projects' %}" class="group inline-flex items-center gap-2 transition duration-300 hover:text-soft hover:translate-x-1">
+                <span class="h-0.5 w-0 bg-soft transition-all duration-300 group-hover:w-3"></span>Projects</a></li>
+              <li><a href="{% url 'contact' %}" class="group inline-flex items-center gap-2 transition duration-300 hover:text-soft hover:translate-x-1">
+                <span class="h-0.5 w-0 bg-soft transition-all duration-300 group-hover:w-3"></span>Contact</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Social links -->
+        <div class="rv text-center" style="--d:300ms">
+          <div class="inline-block text-left">
+            <h5 class="block border-b-2 border-white pb-1 mb-5 text-lg font-semibold">Find me Online</h5>
+            <ul class="space-y-3 text-sm">
+              <li>
+                <a href="https://github.com/Linzayasoe" target="_blank" rel="noopener"
+                   class="group flex items-center gap-3 transition duration-300 hover:text-soft">
+                  <span class="grid h-9 w-9 place-items-center rounded-full bg-white/10 transition duration-300 group-hover:-translate-y-1 group-hover:bg-white/20">
+                    <img src="{% static 'images/github.png' %}" alt="" class="h-5 w-5"></span>
+                  github
+                </a>
+              </li>
+              <li>
+                <a href="https://www.linkedin.com/in/lin-zaya-soe-28713b365"
+                   class="group flex items-center gap-3 transition duration-300 hover:text-soft">
+                  <span class="grid h-9 w-9 place-items-center rounded-full bg-white/10 transition duration-300 group-hover:-translate-y-1 group-hover:bg-white/20">
+                    <img src="{% static 'images/linkedin.png' %}" alt="" class="h-5 w-5"></span>
+                  linkedin
+                </a>
+              </li>
+              <li>
+                <a href="https://wa.me/07464156372" target="_blank" rel="noopener"
+                   class="group flex items-center gap-3 transition duration-300 hover:text-soft">
+                  <span class="grid h-9 w-9 place-items-center rounded-full bg-white/10 transition duration-300 group-hover:-translate-y-1 group-hover:bg-white/20">
+                    <img src="{% static 'images/whatsapp.png' %}" alt="" class="h-5 w-5"></span>
+                  whatsapp
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+      <!-- Bottom bar -->
+      <div class="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/40 pt-4 text-xs sm:flex-row">
+        <p>&copy; {% now "Y" %} Lin Zaya Soe. All rights reserved</p>
+        <a href="#top"
+           class="group inline-flex items-center gap-2 rounded-full border border-white/40 px-4 py-1.5 transition duration-300 hover:bg-white hover:text-navy hover:-translate-y-0.5">
+          Back to top
+          <span class="transition-transform duration-300 group-hover:-translate-y-0.5" aria-hidden="true">&uarr;</span>
+        </a>
+      </div>
+  </footer>
+
+  <!-- SHARED SCRIPTS (outside any block) -->
+  <script>
+    // 0. Stagger delay for grids (add class "stagger" to each item)
+    document.querySelectorAll('.stagger').forEach((el, i) => {
+      el.style.setProperty('--d', (i * 80) + 'ms');
+    });
+
+    // 1. Scroll animations: adds the "in" class when an .rv element appears
+    const rvIO = new IntersectionObserver((entries, obs) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.rv').forEach(el => rvIO.observe(el));
+
+    // 2. Active nav link
+    //    Django already made the current page's link blue (Home, Projects or Contact).
+    //    On a page with sections (like #home on Home), the blue also
+    //    follows the section you scroll to.
+    const links = [...document.querySelectorAll('#nav-links a.nav-link')];
+    const activeCls = ['bg-brand', 'text-white'];
+    const idleCls = ['text-neutral-700', 'hover:bg-pale', 'hover:text-brand'];
+
+    function setActive(link) {
+      links.forEach(a => {
+        const on = a === link;
+        a.classList.remove(...(on ? idleCls : activeCls));
+        a.classList.add(...(on ? activeCls : idleCls));
+        on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+      });
+    }
+
+    // Only links that point to a section on THIS page take part
+    const spyLinks = links.filter(a => {
+      const url = new URL(a.href);
+      return url.pathname === location.pathname && url.hash && document.querySelector(url.hash);
+    });
+
+    const navIO = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const link = spyLinks.find(a => new URL(a.href).hash === '#' + e.target.id);
+        if (link) setActive(link);
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+
+    spyLinks.forEach(a => navIO.observe(document.querySelector(new URL(a.href).hash)));
+
+    // 3. Mobile menu (phones and tablets): open/close with the menu button
+    const menuBtn = document.getElementById('menu-btn');
+    const menu = document.getElementById('mobile-menu');
+
+    function setMenu(open) {
+      menu.hidden = !open;
+      menuBtn.setAttribute('aria-expanded', open);
+      menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
+
+    menuBtn.addEventListener('click', () => setMenu(menu.hidden));
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+    document.addEventListener('click', e => { if (!e.target.closest('nav')) setMenu(false); });
+    matchMedia('(min-width: 1024px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+  </script>
+
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

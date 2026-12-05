@@ -1,0 +1,95 @@
+{% extends 'mysite/base.html' %}
+
+{% block title %}Inbox | Lin Zaya Soe{% endblock %}
+
+{% block content %}
+<!-- PRIVATE INBOX: messages from the contact form. Only logged-in admins can open this page. -->
+<section class="px-6 pt-16 pb-28 md:px-12 lg:px-24">
+  <div class="mx-auto max-w-[1000px]">
+
+    <!-- Heading -->
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <p class="text-sm font-semibold tracking-[.35em] text-brand">PRIVATE</p>
+        <h1 class="mt-2 text-4xl font-extrabold text-navy md:text-5xl">Inbox</h1>
+        <div class="mt-4 flex flex-wrap gap-2 text-sm font-medium">
+          <span class="rounded-full bg-pale px-4 py-1.5 text-brand">{{ total }} message{{ total|pluralize }}</span>
+          {% if not_emailed %}
+            <span class="rounded-full bg-amber-100 px-4 py-1.5 text-amber-800">{{ not_emailed }} not emailed to Gmail</span>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Search -->
+      <form method="get" class="flex w-full gap-2 sm:w-auto">
+        <input type="search" name="q" value="{{ q }}" placeholder="Search messages..."
+               class="w-full rounded-xl border-2 border-neutral-200 bg-white px-4 py-2.5 outline-none transition duration-300 placeholder:text-neutral-400
+                      hover:border-soft focus:border-brand focus:ring-4 focus:ring-brand/15 sm:w-64">
+        <button type="submit" class="rounded-xl bg-brand px-5 py-2.5 font-medium text-white transition duration-300 hover:shadow-lg hover:shadow-brand/30">Search</button>
+      </form>
+    </div>
+
+    {% if q %}
+      <p class="mt-6 text-neutral-600">
+        {{ inbox_messages|length }} result{{ inbox_messages|length|pluralize }} for &ldquo;<span class="font-semibold text-neutral-900">{{ q }}</span>&rdquo;
+        &middot; <a href="{% url 'inbox' %}" class="font-medium text-brand hover:underline">Show all</a>
+      </p>
+    {% endif %}
+
+    <!-- Messages -->
+    <div class="mt-8 space-y-5">
+      {% for m in inbox_messages %}
+        <article class="rounded-2xl border-2 border-pale bg-white p-5 shadow-sm transition duration-300 hover:border-soft hover:shadow-lg sm:p-6">
+
+          <!-- Who + when -->
+          <div class="flex flex-wrap items-start gap-4">
+            <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-pale text-lg font-bold uppercase text-brand">{{ m.name|first }}</span>
+            <div class="min-w-0 flex-1">
+              <p class="font-semibold text-neutral-950">{{ m.name }}</p>
+              <a href="mailto:{{ m.email }}" class="break-all text-sm text-brand hover:underline">{{ m.email }}</a>
+            </div>
+            <p class="text-sm text-neutral-500" title="{{ m.created_at|date:'j M Y, H:i' }}">
+              {{ m.created_at|date:"j M Y, H:i" }}<br class="hidden sm:block">
+              <span class="sm:float-right">({{ m.created_at|timesince }} ago)</span>
+            </p>
+          </div>
+
+          <!-- Subject + message -->
+          <h2 class="mt-4 text-lg font-semibold text-neutral-950">{{ m.subject|default:"(No subject)" }}</h2>
+          <p class="mt-2 whitespace-pre-line break-words leading-relaxed text-neutral-700">{{ m.message }}</p>
+
+          <!-- Status + reply -->
+          <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-neutral-100 pt-4">
+            {% if m.emailed %}
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-green-50 px-3 py-1 text-sm font-medium text-green-700">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+                Emailed to Gmail
+              </span>
+            {% else %}
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-sm font-medium text-amber-700">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                Only saved here (not emailed)
+              </span>
+            {% endif %}
+
+            {% with reply_subject=m.subject|default:"your message" %}
+            <a href="mailto:{{ m.email }}?subject={{ 'Re: '|add:reply_subject|urlencode }}"
+               class="group inline-flex items-center gap-2 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white shadow-md transition duration-300
+                      hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand/40 active:translate-y-0 active:scale-95 motion-reduce:transition-none">
+              Reply
+              <svg class="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 5 5v6"/></svg>
+            </a>
+            {% endwith %}
+          </div>
+        </article>
+      {% empty %}
+        <div class="rounded-2xl border-2 border-dashed border-neutral-200 p-12 text-center">
+          <p class="text-lg font-semibold text-neutral-900">{% if q %}No messages match &ldquo;{{ q }}&rdquo;{% else %}No messages yet{% endif %}</p>
+          <p class="mt-1 text-neutral-500">Messages from your contact form will show up here.</p>
+        </div>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+{% endblock %}

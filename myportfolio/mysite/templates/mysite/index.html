@@ -1,0 +1,334 @@
+{% extends 'mysite/base.html' %}{% load static %}
+{%block content%}
+
+<!-- Hero -->
+<div id="home" class="relative mx-auto mt-16 flex max-w-[1600px] scroll-mt-[100px] items-center gap-46 px-6 md:px-12 lg:mt-32 lg:px-24">
+
+  <!-- Text -->
+  <div class="relative z-10 w-full flex-none lg:max-w-[680px]">
+
+    <!-- Available badge (in the normal flow, so it can't cover anything) -->
+    <div class="animate-fade-up motion-reduce:animate-none inline-flex items-center gap-2 rounded-2xl bg-greeny/20 px-6 py-2">
+      <div class="h-[20px] w-[20px] rounded-full bg-greeny"></div>
+      <p class="text-sm">Available for opportunities</p>
+    </div>
+
+    <div class="animate-fade-up motion-reduce:animate-none mt-4 text-4xl font-extrabold leading-tight tracking-[4px] sm:text-5xl lg:text-6xl lg:leading-[64px] lg:tracking-[7px]">
+      LIN ZAYA <span class="text-navy">SOE</span>
+    </div>
+
+    <div class="animate-fade-up [animation-delay:150ms] motion-reduce:animate-none mt-2 text-xl font-extrabold leading-tight tracking-[3px] sm:text-2xl lg:text-3xl lg:leading-[64px] lg:tracking-[7px]">
+      A <span class="text-navy">Backend Developer</span>
+    </div>
+
+    <div class="animate-fade-up [animation-delay:300ms] motion-reduce:animate-none mt-3 text-base leading-[28px] tracking-[1px] sm:text-lg lg:text-xl lg:leading-[30px] lg:tracking-[3px]">
+      I build the logic behind web applications, from databases and APIs to the interfaces people actually use
+    </div>
+
+    <div class="animate-fade-up [animation-delay:450ms] motion-reduce:animate-none mt-10 flex flex-wrap gap-4 lg:mt-14">
+      <!-- LinkedIn button -->
+      <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/lin-zaya-soe-28713b365"
+         class="group flex items-center gap-5 rounded-2xl bg-light px-6 py-4 cursor-pointer
+                shadow-md transition duration-300
+                hover:-translate-y-1 hover:shadow-xl hover:shadow-light/40
+                active:translate-y-0 active:scale-95 motion-reduce:transition-none">
+        <img class="h-[30px] w-[30px]" src="{% static 'images/linkin.png' %}" alt="">
+        <p class="text-lg text-white sm:text-xl">Linkedin Profile</p>
+        <img class="h-[20px] w-[20px] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+             src="{% static 'images/arrow.png' %}" alt="">
+      </a>
+
+      <!-- Download button -->
+      <a href="{% static 'files/linzayasoeCVform.pdf' %}" download="lzscvform.pdf"
+         class="group flex items-center gap-4 rounded-2xl border-3 border-light px-4 py-4 cursor-pointer
+                transition duration-300
+                hover:-translate-y-1 hover:bg-light hover:shadow-xl hover:shadow-light/40
+                active:translate-y-0 active:scale-95 motion-reduce:transition-none">
+        <img class="h-[30px] w-[30px] transition-transform duration-300 group-hover:translate-y-1"
+             src="{% static 'images/download.png' %}" alt="">
+        <p class="text-lg text-light transition-colors duration-300 group-hover:text-white sm:text-xl">Download CV</p>
+      </a>
+    </div>
+  </div>
+
+  <!-- Other Hero -->
+  <div class="relative h-72 w-72 shrink-0 animate-fade-up md:h-[420px] md:w-[420px]">
+
+  <!--lzs img-->
+  <div class="absolute inset-0 translate-x-5 translate-y-5 bg-[#7dbcff] animate-morph"></div>
+  <div class="relative h-full w-full animate-float">
+    <img src="{% static 'images/lzs.jpg' %}" alt="Lin Zaya Soe"
+         class="h-full w-full object-cover border-[6px] border-white shadow-2xl animate-morph
+                transition-transform duration-500 hover:scale-105 shadow-2xl" />
+  </div>
+ 
+  <span class="absolute -left-4 top-10 animate-float rounded-xl bg-white px-3 py-2 text-sm font-bold text-orange-500 shadow-lg">&lt;/&gt;</span>
+  <span class="absolute -right-4 top-24 animate-float-slow rounded-xl bg-white px-3 py-2 text-sm font-bold text-[#2d4a8a] shadow-lg [animation-delay:1s]">API</span>
+  <span class="absolute bottom-10 -left-6 animate-float rounded-xl bg-white px-3 py-2 text-sm font-bold text-gray-900 shadow-lg [animation-delay:2s]">DB</span>
+
+  <div class="absolute -bottom-6 -right-10 -z-10 grid grid-cols-3 gap-3">
+    <span class="h-4 w-4 animate-pulse rounded-full bg-[#3b5b8c]"></span>
+    <span class="h-4 w-4 animate-pulse rounded-full bg-[#3b5b8c] [animation-delay:200ms]"></span>
+    <span class="h-4 w-4 animate-pulse rounded-full bg-[#3b5b8c] [animation-delay:400ms]"></span>
+    <span class="h-4 w-4 animate-pulse rounded-full bg-[#3b5b8c] [animation-delay:600ms]"></span>
+    <span class="h-4 w-4 animate-pulse rounded-full bg-[#3b5b8c] [animation-delay:800ms]"></span>
+    <span class="h-4 w-4 animate-pulse rounded-full bg-[#3b5b8c] [animation-delay:1000ms]"></span>
+  </div>
+</div>
+</div>
+
+<!-- container -->
+<div class="mx-6 mt-24 flex flex-col items-center justify-center gap-6 rounded-[36px] bg-white px-8 py-8 shadow-xl
+            animate-fade-up motion-reduce:animate-none transition-shadow duration-300 hover:shadow-2xl
+            lg:mx-auto lg:h-[135px] lg:w-full lg:max-w-[1000px] lg:flex-row lg:gap-0 lg:rounded-full lg:py-0">
+
+  <!-- 1 -->
+  <div class="group flex items-center space-x-4 border-b pb-6 lg:border-b-0 lg:border-r lg:pb-0 lg:pr-4
+              animate-fade-up [animation-delay:200ms] motion-reduce:animate-none
+              transition duration-300 hover:-translate-y-1">
+    <div>
+      <img class="h-[60px] w-[60px] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6"
+           src="{% static 'images/project.png' %}" alt="">
+    </div>
+    <div>
+      <p class="text-[35px] text-center text-light font-semibold transition-colors duration-300 group-hover:text-secondary">5+</p>
+      <p class="text-[20px]">Project Completed</p>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="group flex items-center space-x-4 border-b pb-6 lg:border-b-0 lg:border-r lg:pb-0 lg:pl-2 lg:pr-4
+              animate-fade-up [animation-delay:400ms] motion-reduce:animate-none
+              transition duration-300 hover:-translate-y-1">
+    <div>
+      <img class="h-[60px] w-[60px] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6"
+           src="{% static 'images/code.png' %}" alt="">
+    </div>
+    <div>
+      <p class="text-[35px] text-center text-light font-semibold transition-colors duration-300 group-hover:text-secondary">2+</p>
+      <p class="text-[20px]">Years of coding</p>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="group flex items-center space-x-4 lg:pl-2
+              animate-fade-up [animation-delay:600ms] motion-reduce:animate-none
+              transition duration-300 hover:-translate-y-1">
+    <div>
+      <img class="h-[60px] w-[60px] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6"
+           src="{% static 'images/study.png' %}" alt="">
+    </div>
+    <div>
+      <p class="text-[25px] text-center text-light font-semibold transition-colors duration-300 group-hover:text-secondary">Computer Science</p>
+      <p class="text-[20px]">Student &amp; Developer</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- About me Title -->
+<div class="mt-40 flex items-center justify-center space-x-4 px-6 sm:space-x-7 lg:mt-52">
+  <div class="rv rv-left h-[5px] w-12 bg-light sm:w-[200px]"></div>
+  <div class="rv rv-zoom bg-light/40 rounded-4xl border border-light" style="--d:150ms">
+    <p class="text-light text-2xl sm:text-[32px] font-semibold px-[30px] py-[10px]">About me</p>
+  </div>
+  <div class="rv rv-right h-[5px] w-12 bg-light sm:w-[200px]"></div>
+</div>
+
+<!-- About me -->
+<section class="mx-auto grid max-w-7xl items-center gap-20 px-6 py-20 sm:px-10 lg:grid-cols-2 lg:gap-16 lg:px-12 xl:gap-32 xl:px-24 lg:py-24">
+
+  <!-- LEFT: photo -->
+  <div class="relative mx-auto mb-10 h-72 w-72 sm:h-80 sm:w-80 lg:mb-0 lg:h-[420px] lg:w-[420px]">
+    <div class="absolute inset-0 translate-x-4 translate-y-4 bg-[#7dbcff] animate-morph"></div>
+    <img src="{% static 'images/me.png' %}" alt="Lin Zaya Soe"
+         class="relative h-full w-full object-cover object-top border-[6px] border-white shadow-2xl animate-morph" />
+
+    <!-- What I love card: centered at the bottom -->
+    <div class="absolute -bottom-10 left-1/2 w-60 -translate-x-1/2 sm:w-64 lg:w-72">
+      <div class="animate-float rounded-2xl bg-white p-4 text-center shadow-xl">
+        <p class="text-sm font-bold text-blue-700">What I love</p>
+        <p class="mt-1 text-sm text-gray-600">Building projects, learning new tech, and solving problems.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="animate-fade-up [animation-delay:150ms]">
+
+    <span class="inline-block rounded-full bg-blue-100 px-4 py-1 text-sm font-semibold text-blue-700">About me</span>
+    <h2 class="mt-3 text-4xl font-extrabold text-gray-900 sm:text-5xl xl:text-6xl">
+      Hi <span class="text-blue-700">again!</span>
+    </h2>
+
+    <!-- bio -->
+    <div class="relative mt-8">
+      <div class="absolute inset-0 translate-x-3 translate-y-3 rounded-[2rem] bg-[#7dbcff]"></div>
+      <p class="relative rounded-[2rem] bg-white p-5 leading-8 text-gray-600 shadow-2xl sm:p-7">
+        I'm an aspiring Backend Developer and Computer Science student who loves building useful web
+        applications with Python, Django, and databases. I'm always learning, experimenting, and sharpening
+        my problem-solving with the goal of becoming a professional Software Engineer.
+      </p>
+    </div>
+
+    <!-- facts -->
+    <div class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
+      <div class="animate-float-slow rounded-2xl bg-white p-4 shadow-xl">
+        <div class="flex items-center gap-3">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-blue-100 text-xl">🎓</span>
+          <div><p class="text-xs text-gray-400">Studying</p><p class="text-sm font-bold text-blue-700">CS</p></div>
+        </div>
+      </div>
+      <div class="animate-float-slow rounded-2xl bg-white p-4 shadow-xl [animation-delay:1s]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-blue-100 text-xl">📍</span>
+          <div><p class="text-xs text-gray-400">Location</p><p class="text-sm font-bold text-blue-700">Burma</p></div>
+        </div>
+      </div>
+      <div class="animate-float-slow rounded-2xl bg-white p-4 shadow-xl [animation-delay:2s]">
+        <div class="flex items-center gap-3">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-blue-100 text-xl">🎯</span>
+          <div><p class="text-xs text-gray-400">Focus</p><p class="text-sm font-bold text-blue-700">Backend</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- skills -->
+    <div class="mt-8 flex flex-wrap gap-3">
+      <span class="rounded-full bg-[#7dbcff]/40 px-5 py-2 text-sm font-medium text-blue-800">Web Development</span>
+      <span class="rounded-full bg-[#7dbcff]/40 px-5 py-2 text-sm font-medium text-blue-800">Problem Solving</span>
+      <span class="rounded-full bg-[#7dbcff]/40 px-5 py-2 text-sm font-medium text-blue-800">API Design</span>
+    </div>
+  </div>
+</section>
+<!-- MY RECENT WORK -->
+<section id="projects" class="scroll-mt-[100px] mt-32 mx-auto max-w-[1400px] px-6">
+
+  
+  <div class="rv flex flex-wrap items-center justify-between gap-4 border-b-4 border-light pb-2">
+    <h2 class="text-2xl font-semibold tracking-[3px] text-light sm:text-4xl sm:tracking-[6px]">My Recent Work</h2>
+
+    <a href="{% url 'projects'%}"
+       class="group flex items-center space-x-3 bg-light text-white text-sm font-medium rounded-lg px-5 py-3
+              shadow-md transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-light/40 active:scale-95">
+      <span>View All Projects</span>
+      <img class="w-[14px] h-[14px] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+           src="{% static 'images/arrow.png' %}" alt="">
+    </a>
+  </div>
+
+  <!-- Project cards -->
+  <div class="mt-12 flex flex-col items-center gap-12 lg:flex-row lg:items-stretch lg:justify-center">
+
+    <!-- Card 1: Mono Chat -->
+    <div class="rv stagger h-full">
+        <article style="--c:#0a0a0a; --hl:#1d5fd6; --tint:#e4e4e4"
+                 class="group flex h-full flex-col rounded-[28px] border-[7px] border-(--c) bg-neutral-100 p-5
+                        transition duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-20px_var(--c)]
+                        motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+          <div class="aspect-[19/10] overflow-hidden rounded-[22px] bg-(--tint)">
+            <img src="{% static 'images/monochat.png' %}" alt="Mono Chat news feed and profile screens" loading="lazy"
+                 class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+          </div>
+          <h3 class="mt-4 px-2 text-3xl font-semibold leading-tight text-neutral-950 md:text-4xl">
+            Mono <span class="text-(--hl)">Chat</span>
+          </h3>
+          <p class="mt-2 px-2 text-[15px] text-neutral-600">A social app for simple, distraction-free conversations</p>
+          <ul class="mt-3 flex flex-wrap gap-2 px-2 *:rounded-full *:border-2 *:border-(--c) *:bg-[color-mix(in_srgb,var(--hl)_10%,transparent)] *:px-3 *:py-0.5 *:text-[15px] *:text-(--c)" aria-label="Tech stack">
+            <li>python</li><li>django</li><li>tailwind</li><li>javascript</li>
+          </ul>
+          <div class="mt-auto px-2 pt-7">
+            <a href="{% url 'monochat' %}"
+               class="group/btn relative inline-flex items-center gap-2 overflow-hidden rounded-lg bg-(--c) px-5 py-2.5 font-semibold text-white shadow-md
+                      transition duration-300 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-95
+                      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--c) motion-reduce:transition-none">
+              <span class="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-white/30 transition-all duration-700 group-hover/btn:left-[150%]"></span>
+              <span class="relative">See Details</span>
+              <svg class="relative h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+        </article>
+      </a>
+      </div>
+
+    <!-- Card 2: KKS Project -->
+     <div class="rv stagger h-full">
+        <article style="--c:#a2432b; --hl:#a2432b; --tint:#f4ede6"
+                 class="group flex h-full flex-col rounded-[28px] border-[7px] border-(--c) bg-neutral-100 p-5
+                        transition duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-20px_var(--c)]
+                        motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+          <div class="aspect-[19/10] overflow-hidden rounded-[22px] bg-(--tint)">
+            <img src="{% static 'images/kks.png' %}" alt="KKS building supplies app screens" loading="lazy"
+                 class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+          </div>
+          <h3 class="mt-4 px-2 text-3xl font-semibold leading-tight text-neutral-950 md:text-4xl">
+            <span class="text-(--hl)">KKS Project</span>
+          </h3>
+          <p class="mt-2 px-2 text-[15px] text-neutral-600">A web app for tracking daily sales and printing receipts</p>
+          <ul class="mt-3 flex flex-wrap gap-2 px-2 *:rounded-full *:border-2 *:border-(--c) *:bg-[color-mix(in_srgb,var(--hl)_10%,transparent)] *:px-3 *:py-0.5 *:text-[15px] *:text-(--c)" aria-label="Tech stack">
+            <li>python</li><li>django</li><li>tailwind</li><li>javascript</li>
+          </ul>
+          <div class="mt-auto px-2 pt-7">
+            <a href="{% url 'kks' %}"
+               class="group/btn relative inline-flex items-center gap-2 overflow-hidden rounded-lg bg-(--c) px-5 py-2.5 font-semibold text-white shadow-md
+                      transition duration-300 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-95
+                      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--c) motion-reduce:transition-none">
+              <span class="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-white/30 transition-all duration-700 group-hover/btn:left-[150%]"></span>
+              <span class="relative">See Details</span>
+              <svg class="relative h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+        </article>
+      </div>
+
+  </div>
+</section>
+
+<!-- GET IN TOUCH -->
+<section id="contact" class="scroll-mt-[100px] mt-32 mb-28 px-6 md:px-12 lg:px-24">
+  <div class="rv relative mx-auto max-w-[1200px] overflow-hidden rounded-[36px] bg-brand px-8 py-14 text-white shadow-2xl shadow-brand/30 md:px-16 md:py-16">
+
+    <!-- Decorative glow and dots -->
+    <div class="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full bg-sky/50 blur-3xl" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -bottom-8 right-12 hidden h-28 w-28 opacity-25 lg:block
+                bg-[radial-gradient(circle,#fff_3px,transparent_4px)] bg-[length:24px_24px] animate-drift motion-reduce:animate-none"
+         aria-hidden="true"></div>
+
+    <div class="relative flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between">
+
+      <!-- Text -->
+      <div class="max-w-2xl">
+        <p class="text-sm font-semibold tracking-[.35em] text-white/75">GET IN TOUCH</p>
+        <h2 class="mt-3 text-4xl font-extrabold leading-tight md:text-5xl">
+          Have a project in mind?<br>
+          <span class="text-pale">Let's talk.</span>
+        </h2>
+        <p class="mt-4 text-lg text-white/80">
+          A job opening, a freelance project or just a question. My inbox is open.
+        </p>
+      </div>
+
+      <!-- Buttons -->
+      <div class="flex shrink-0 flex-col gap-4 sm:flex-row lg:flex-col">
+        <a href="{% url 'contact' %}"
+           class="group/btn relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-lg bg-white px-8 py-3.5 font-semibold text-brand shadow-lg
+                  transition duration-300 hover:-translate-y-0.5 hover:shadow-xl active:translate-y-0 active:scale-95
+                  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none">
+          <span class="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-brand/15 transition-all duration-700 group-hover/btn:left-[150%]"></span>
+          <span class="relative">Contact Me</span>
+          <svg class="relative h-5 w-5 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+        <a href="https://wa.me/07464156372" target="_blank" rel="noopener"
+           class="group/wa inline-flex items-center justify-center gap-2 rounded-lg border-2 border-white/60 px-8 py-3 font-semibold text-white
+                  transition duration-300 hover:-translate-y-0.5 hover:border-white hover:bg-white/10 active:translate-y-0 active:scale-95
+                  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none">
+          <svg class="h-5 w-5 transition-transform duration-300 group-hover/wa:-rotate-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20l1.3-5A8.5 8.5 0 1 1 21 11.5z"/></svg>
+          Chat on WhatsApp
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}

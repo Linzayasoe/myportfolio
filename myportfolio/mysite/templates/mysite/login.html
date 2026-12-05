@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Private Portal</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          keyframes: {
+            float: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-12px)' } },
+            fadeUp: { '0%': { opacity: '0', transform: 'translateY(30px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+            morph: {
+              '0%,100%': { borderRadius: '60% 40% 55% 45% / 50% 60% 40% 50%' },
+              '50%': { borderRadius: '40% 60% 45% 55% / 60% 40% 60% 40%' },
+            },
+          },
+          animation: {
+            float: 'float 5s ease-in-out infinite',
+            'fade-up': 'fadeUp 0.8s ease-out both',
+            morph: 'morph 8s ease-in-out infinite',
+          },
+        },
+      },
+    }
+  </script>
+</head>
+
+<body class="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-b from-white to-blue-50 px-6 font-sans">
+
+  <!-- background blobs -->
+  <div class="absolute -left-24 -top-24 h-72 w-72 animate-morph bg-[#7dbcff]/50"></div>
+  <div class="absolute -bottom-24 -right-24 h-80 w-80 animate-morph bg-blue-300/40"></div>
+
+  <div class="relative w-full max-w-sm animate-fade-up">
+    <!-- offset blue layer behind the card -->
+    <div class="absolute inset-0 translate-x-3 translate-y-3 rounded-[2rem] bg-[#7dbcff]"></div>
+
+    <form method="post" class="relative rounded-[2rem] bg-white p-8 shadow-2xl">
+      {% csrf_token %}
+
+      <div class="mb-6 text-center">
+        <div class="mx-auto flex h-14 w-14 animate-float items-center justify-center rounded-full bg-blue-100 text-2xl">🔒</div>
+        <h1 class="mt-4 text-2xl font-extrabold text-gray-900">
+          <span class="text-blue-700">Private</span> Portal
+        </h1>
+        <p class="mt-1 text-sm text-gray-500">Owner access only</p>
+      </div>
+
+      {% if form.errors %}
+        <p class="mb-4 rounded-xl bg-red-50 px-4 py-2 text-sm text-red-600">
+          Wrong username or password.
+        </p>
+      {% endif %}
+
+      <label class="block text-sm font-medium text-gray-700">
+        Username
+        <input type="text" name="username" autocomplete="username" required autofocus
+               class="mt-1 w-full rounded-xl border border-blue-200 bg-white px-4 py-3 text-gray-900 outline-none transition focus:border-blue-600 focus:ring-4 focus:ring-blue-100">
+      </label>
+
+      <label class="mt-4 block text-sm font-medium text-gray-700">
+        Password
+        <div class="relative">
+          <input id="pw" type="password" name="password" autocomplete="current-password" required
+                 class="mt-1 w-full rounded-xl border border-blue-200 bg-white px-4 py-3 pr-16 text-gray-900 outline-none transition focus:border-blue-600 focus:ring-4 focus:ring-blue-100">
+          <button type="button" onclick="const p=document.getElementById('pw');p.type=p.type==='password'?'text':'password';this.textContent=p.type==='password'?'Show':'Hide'"
+                  class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-blue-700 hover:underline">Show</button>
+        </div>
+      </label>
+
+      <input type="hidden" name="next" value="{{ next }}">
+
+      <button type="submit"
+              class="mt-6 w-full rounded-xl bg-blue-700 py-3 font-semibold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-blue-800 active:translate-y-0">
+        Log in
+      </button>
+    </form>
+  </div>
+
+</body>
+</html>

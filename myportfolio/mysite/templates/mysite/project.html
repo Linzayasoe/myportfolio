@@ -1,0 +1,208 @@
+{% extends "mysite/base.html" %}
+{% load static %}
+
+{% block title %}Projects | Lin Zaya Soe{% endblock %}
+
+{% block content %}
+
+<section id="projects" class="scroll-mt-[100px] px-6 pt-24 pb-28 md:px-12 lg:px-24">
+  <div class="mx-auto max-w-[1200px]">
+
+    <!-- Section heading -->
+    <div class="rv mb-16 text-center">
+      <p class="text-sm font-semibold tracking-[.35em] text-brand">MY WORK</p>
+      <h2 class="mt-3 text-4xl font-extrabold text-navy md:text-5xl">
+        Featured <span class="text-brand">Projects</span>
+      </h2>
+      <p class="mx-auto mt-4 max-w-xl text-neutral-600">
+        A few things I've built, from social apps to pixel-art games
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-x-12 lg:gap-x-24">
+
+      <!-- 1. MONO CHAT -->
+      <div class="rv stagger h-full">
+        <article style="--c:#0a0a0a; --hl:#1d5fd6; --tint:#e4e4e4"
+                 class="group flex h-full flex-col rounded-[28px] border-[7px] border-(--c) bg-neutral-100 p-5
+                        transition duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-20px_var(--c)]
+                        motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+          <div class="aspect-[19/10] overflow-hidden rounded-[22px] bg-(--tint)">
+            <img src="{% static 'images/monochat.png' %}" alt="Mono Chat news feed and profile screens" loading="lazy"
+                 class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+          </div>
+          <h3 class="mt-4 px-2 text-3xl font-semibold leading-tight text-neutral-950 md:text-4xl">
+            Mono <span class="text-(--hl)">Chat</span>
+          </h3>
+          <p class="mt-2 px-2 text-[15px] text-neutral-600">A social app for simple, distraction-free conversations</p>
+          <ul class="mt-3 flex flex-wrap gap-2 px-2 *:rounded-full *:border-2 *:border-(--c) *:bg-[color-mix(in_srgb,var(--hl)_10%,transparent)] *:px-3 *:py-0.5 *:text-[15px] *:text-(--c)" aria-label="Tech stack">
+            <li>python</li><li>django</li><li>tailwind</li><li>javascript</li>
+          </ul>
+          <div class="mt-auto px-2 pt-7">
+            <a href="{% url 'monochat' %}"
+               class="group/btn relative inline-flex items-center gap-2 overflow-hidden rounded-lg bg-(--c) px-5 py-2.5 font-semibold text-white shadow-md
+                      transition duration-300 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-95
+                      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--c) motion-reduce:transition-none">
+              <span class="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-white/30 transition-all duration-700 group-hover/btn:left-[150%]"></span>
+              <span class="relative">See Details</span>
+              <svg class="relative h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+        </article>
+      </a>
+      </div>
+
+      <!-- 2. KKS PROJECT -->
+      <div class="rv stagger h-full">
+        <article style="--c:#a2432b; --hl:#a2432b; --tint:#f4ede6"
+                 class="group flex h-full flex-col rounded-[28px] border-[7px] border-(--c) bg-neutral-100 p-5
+                        transition duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-20px_var(--c)]
+                        motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+          <div class="aspect-[19/10] overflow-hidden rounded-[22px] bg-(--tint)">
+            <img src="{% static 'images/kks.png' %}" alt="KKS building supplies app screens" loading="lazy"
+                 class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+          </div>
+          <h3 class="mt-4 px-2 text-3xl font-semibold leading-tight text-neutral-950 md:text-4xl">
+            <span class="text-(--hl)">KKS Project</span>
+          </h3>
+          <p class="mt-2 px-2 text-[15px] text-neutral-600">A web app for tracking daily sales and printing receipts</p>
+          <ul class="mt-3 flex flex-wrap gap-2 px-2 *:rounded-full *:border-2 *:border-(--c) *:bg-[color-mix(in_srgb,var(--hl)_10%,transparent)] *:px-3 *:py-0.5 *:text-[15px] *:text-(--c)" aria-label="Tech stack">
+            <li>python</li><li>django</li><li>tailwind</li><li>javascript</li>
+          </ul>
+          <div class="mt-auto px-2 pt-7">
+            <a href="{% url 'kks' %}"
+               class="group/btn relative inline-flex items-center gap-2 overflow-hidden rounded-lg bg-(--c) px-5 py-2.5 font-semibold text-white shadow-md
+                      transition duration-300 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-95
+                      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--c) motion-reduce:transition-none">
+              <span class="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-white/30 transition-all duration-700 group-hover/btn:left-[150%]"></span>
+              <span class="relative">See Details</span>
+              <svg class="relative h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <!-- 3. SITE SCRAPER -->
+      <div class="rv stagger h-full">
+        <article style="--c:#4f32ee; --hl:#4f32ee; --tint:#eeebfc"
+                 class="group flex h-full flex-col rounded-[28px] border-[7px] border-(--c) bg-neutral-100 p-5
+                        transition duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-20px_var(--c)]
+                        motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+          <div class="aspect-[19/10] overflow-hidden rounded-[22px] bg-(--tint)">
+            <img src="{% static 'images/scraper.png' %}" alt="Site Scraper dashboard screens" loading="lazy"
+                 class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+          </div>
+          <h3 class="mt-4 px-2 text-3xl font-semibold leading-tight text-neutral-950 md:text-4xl">
+            Site <span class="text-(--hl)">Scraper</span>
+          </h3>
+          <p class="mt-2 px-2 text-[15px] text-neutral-600">A dashboard that collects website links and lets you search them</p>
+          <ul class="mt-3 flex flex-wrap gap-2 px-2 *:rounded-full *:border-2 *:border-(--c) *:bg-[color-mix(in_srgb,var(--hl)_10%,transparent)] *:px-3 *:py-0.5 *:text-[15px] *:text-(--c)" aria-label="Tech stack">
+            <li>python</li><li>django</li><li>tailwind</li><li>javascript</li>
+          </ul>
+          <div class="mt-auto px-2 pt-7">
+            <a href="{% url 'sitescraper'%}"
+               class="group/btn relative inline-flex items-center gap-2 overflow-hidden rounded-lg bg-(--c) px-5 py-2.5 font-semibold text-white shadow-md
+                      transition duration-300 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-95
+                      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--c) motion-reduce:transition-none">
+              <span class="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-white/30 transition-all duration-700 group-hover/btn:left-[150%]"></span>
+              <span class="relative">See Details</span>
+              <svg class="relative h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <!-- 4. ROLL DICER -->
+      <div class="rv stagger h-full">
+        <article style="--c:#0b7a35; --hl:#0b7a35; --tint:#e5f7eb"
+                 class="group flex h-full flex-col rounded-[28px] border-[7px] border-(--c) bg-neutral-100 p-5
+                        transition duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-20px_var(--c)]
+                        motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+          <div class="aspect-[19/10] overflow-hidden rounded-[22px] bg-(--tint)">
+            <img src="{% static 'images/dicer.png' %}" alt="Roll Dicer game screens" loading="lazy"
+                 class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+          </div>
+          <h3 class="mt-4 px-2 text-3xl font-semibold leading-tight text-neutral-950 md:text-4xl">
+            <span class="text-(--hl)">Roll Dicer</span>
+          </h3>
+          <p class="mt-2 px-2 text-[15px] text-neutral-600">A dice game where you choose how many dice to roll and see the total</p>
+          <ul class="mt-3 flex flex-wrap gap-2 px-2 *:rounded-full *:border-2 *:border-(--c) *:bg-[color-mix(in_srgb,var(--hl)_10%,transparent)] *:px-3 *:py-0.5 *:text-[15px] *:text-(--c)" aria-label="Tech stack">
+            <li>tailwind</li><li>javascript</li>
+          </ul>
+          <div class="mt-auto px-2 pt-7">
+            <a href="{% url 'rolldice' %}"
+               class="group/btn relative inline-flex items-center gap-2 overflow-hidden rounded-lg bg-(--c) px-5 py-2.5 font-semibold text-white shadow-md
+                      transition duration-300 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-95
+                      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--c) motion-reduce:transition-none">
+              <span class="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-white/30 transition-all duration-700 group-hover/btn:left-[150%]"></span>
+              <span class="relative">See Details</span>
+              <svg class="relative h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <!-- 5. GO LADY GOGO -->
+      <div class="rv stagger h-full">
+        <article style="--c:#0b63c5; --hl:#3b8ad6; --tint:#dcedf9"
+                 class="group flex h-full flex-col rounded-[28px] border-[7px] border-(--c) bg-neutral-100 p-5
+                        transition duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-20px_var(--c)]
+                        motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+          <div class="aspect-[19/10] overflow-hidden rounded-[22px] bg-(--tint)">
+            <img src="{% static 'images/golady.png' %}" alt="Go Lady Go Go pixel-art game screens" loading="lazy"
+                 class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+          </div>
+          <h3 class="mt-4 px-2 text-3xl font-semibold leading-tight text-neutral-950 md:text-4xl">
+            Go Lady <span class="text-(--hl)">GOGO</span>
+          </h3>
+          <p class="mt-2 px-2 text-[15px] text-neutral-600">A pixel-art runner game - you dodge obstacles and beat challenges</p>
+          <ul class="mt-3 flex flex-wrap gap-2 px-2 *:rounded-full *:border-2 *:border-(--c) *:bg-[color-mix(in_srgb,var(--hl)_10%,transparent)] *:px-3 *:py-0.5 *:text-[15px] *:text-(--c)" aria-label="Tech stack">
+            <li>python</li><li>pygame</li>
+          </ul>
+          <div class="mt-auto px-2 pt-7">
+            <a href="{% url 'golady' %}"
+               class="group/btn relative inline-flex items-center gap-2 overflow-hidden rounded-lg bg-(--c) px-5 py-2.5 font-semibold text-white shadow-md
+                      transition duration-300 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-95
+                      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--c) motion-reduce:transition-none">
+              <span class="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-white/30 transition-all duration-700 group-hover/btn:left-[150%]"></span>
+              <span class="relative">See Details</span>
+              <svg class="relative h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <!-- 6. TASK ROUTE -->
+      <div class="rv stagger h-full">
+        <article style="--c:#2b6e60; --hl:#2b6e60; --tint:#e1eeea"
+                 class="group flex h-full flex-col rounded-[28px] border-[7px] border-(--c) bg-neutral-100 p-5
+                        transition duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-20px_var(--c)]
+                        motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+          <div class="aspect-[19/10] overflow-hidden rounded-[22px] bg-(--tint)">
+            <img src="{% static 'images/taskroute.png' %}" alt="Task Route project board screens" loading="lazy"
+                 class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+          </div>
+          <h3 class="mt-4 px-2 text-3xl font-semibold leading-tight text-neutral-950 md:text-4xl">
+            Task <span class="text-(--hl)">Route</span>
+          </h3>
+          <p class="mt-2 px-2 text-[15px] text-neutral-600">A tool for creating projects, assigning tasks and tracking deadlines</p>
+          <ul class="mt-3 flex flex-wrap gap-2 px-2 *:rounded-full *:border-2 *:border-(--c) *:bg-[color-mix(in_srgb,var(--hl)_10%,transparent)] *:px-3 *:py-0.5 *:text-[15px] *:text-(--c)" aria-label="Tech stack">
+            <li>python</li><li>django</li><li>restapi</li><li>nodejs</li><li>typescript</li>
+          </ul>
+          <div class="mt-auto px-2 pt-7">
+            <a href="{% url 'taskroute' %}"
+               class="group/btn relative inline-flex items-center gap-2 overflow-hidden rounded-lg bg-(--c) px-5 py-2.5 font-semibold text-white shadow-md
+                      transition duration-300 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-95
+                      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--c) motion-reduce:transition-none">
+              <span class="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-white/30 transition-all duration-700 group-hover/btn:left-[150%]"></span>
+              <span class="relative">See Details</span>
+              <svg class="relative h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+        </article>
+      </div>
+
+    </div>
+  </div>
+</section>
+{% endblock %}
