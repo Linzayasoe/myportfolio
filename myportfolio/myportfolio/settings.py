@@ -115,7 +115,6 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
-STATICFILES_DIRS = [BASE_DIR / 'static']
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
@@ -135,7 +134,8 @@ if GMAIL_APP_PASSWORD:
             "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
             "OPTIONS": {
                 "host": "smtp.gmail.com",
-                "use_ssl": True,            # uses port 587 automatically
+                "use_ssl": True,        
+                "port":465,    
                 "username": "linzaysoe2005.mm@gmail.com",
                 "password": GMAIL_APP_PASSWORD,
                 "timeout": 10,

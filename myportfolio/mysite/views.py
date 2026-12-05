@@ -84,13 +84,8 @@ from .models import ContactMessage
 
 from django.contrib.auth.decorators import login_required, user_passes_test
 
-def owner_only(view):
-    return login_required(
-        user_passes_test(lambda u: u.is_superuser, login_url="portal_login")(view)
-    )
 
-# ---- Private inbox: only you (your admin login) can open it ----
-@staff_member_required
+@staff_member_required(login_url="portal_login")
 def inbox(request):
     q = request.GET.get("q", "").strip()
 

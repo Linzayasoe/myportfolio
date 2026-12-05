@@ -19,6 +19,5 @@ urlpatterns = [
         redirect_authenticated_user=True,
     ), name="portal_login"),
     path("portal/logout/", auth_views.LogoutView.as_view(), name="logout"),
-    path("inbox/", views.inbox, name="inbox"),
 
 ]
